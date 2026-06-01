@@ -1,15 +1,44 @@
+import { useState } from 'react'; // imports a special React feature called a Hook.
 import { StyleSheet, Text, View, Button, TextInput } from 'react-native';
 
+// useState help our app to store data, update data and automatically update the UI when data changes
+
+// useState() -> stores changing data -> IF DATA CHANGES OVER TIME
+// useEffect() -> runs code automatically -> IF SOMETHING HAPPENS AUTOAMTICALLY -> API call, timer, fetch data
+// useRef() -> directly access input/button
+
 export default function App() {
+  const [enteredGoalText, setEnteredGoalText] = useState(''); // creates 2 things, enteredGoalText: current stored value and setEnteredGoalText: funtion to update the value
+  const [courseGoals, setCourseGoals] = useState([]);
+
+  function goalInputHandler(enteredText) {
+    setEnteredGoalText(enteredText);
+  }; // fetches the user input, as the user types 
+
+  function addGoalHandler() {
+    setCourseGoals((currentCourseGoals) => [
+      ...currentCourseGoals, 
+      enteredGoalText
+    ])
+    
+  }; // works on Add Goal button click ...
+
   return (
     <View style={styles.appContainer}>
       <View style={styles.inputContainer}>
-        <TextInput style={styles.textInput} placeholder="Your course goal!" />
-        <Button title="Add Goal"/> 
+        <TextInput 
+          style={styles.textInput} 
+          placeholder="Your course goal!"
+          onChangeText={goalInputHandler}
+        />
+        <Button 
+          title="Add Goal"
+          onPress={addGoalHandler}
+        /> 
         
       </View>
       <View style={styles.goalsContainer}>
-        <Text>List of goals...</Text>
+        {courseGoals.map((goal) => <Text key={goal}>{goal}</Text>)}
       </View>
     </View>
 
