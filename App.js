@@ -1,5 +1,16 @@
-import { useState } from 'react'; // imports a special React feature called a Hook.
-import { StyleSheet, Text, View, Button, TextInput } from 'react-native';
+import { useState } from "react"; // imports a special React feature called a Hook.
+import {
+  StyleSheet,
+  Text,
+  View,
+  Button,
+  TextInput,
+  ScrollView,
+  FlatList,
+} from "react-native";
+
+import GoalItem from "./components/GoalItem";
+import GoalInput from "./components/GoalInput";
 
 // useState help our app to store data, update data and automatically update the UI when data changes
 
@@ -8,42 +19,36 @@ import { StyleSheet, Text, View, Button, TextInput } from 'react-native';
 // useRef() -> directly access input/button
 
 export default function App() {
-  const [enteredGoalText, setEnteredGoalText] = useState(''); // creates 2 things, enteredGoalText: current stored value and setEnteredGoalText: funtion to update the value
   const [courseGoals, setCourseGoals] = useState([]);
 
-  function goalInputHandler(enteredText) {
-    setEnteredGoalText(enteredText);
-  }; // fetches the user input, as the user types 
-
-  function addGoalHandler() {
+  function addGoalHandler(enteredGoalText) {
     setCourseGoals((currentCourseGoals) => [
-      ...currentCourseGoals, 
-      enteredGoalText
-    ])
-    
-  }; // works on Add Goal button click ...
+      ...currentCourseGoals,
+      { text: enteredGoalText, id: Math.random().toString() }, // we can add key over here as a property ... like key**, id, text and more.
+    ]);
+  } // works on Add Goal button click ...
 
   return (
     <View style={styles.appContainer}>
-      <View style={styles.inputContainer}>
-        <TextInput 
-          style={styles.textInput} 
-          placeholder="Your course goal!"
-          onChangeText={goalInputHandler}
-        />
-        <Button 
-          title="Add Goal"
-          onPress={addGoalHandler}
-        /> 
-        
-      </View>
+      <GoalInput onAddGoal={addGoalHandler} />
       <View style={styles.goalsContainer}>
-        {courseGoals.map((goal) => <Text key={goal}>{goal}</Text>)}
+        <FlatList
+          data={courseGoals} // points to the data that need to be output in this list ...
+          renderItem={(itemData) => {
+            // itemData: is object, it contains values and metadata(.index, .item, ...)
+            return <GoalItem text={itemData.item.text} />;
+          }} // tells flatlist how to render individual data items
+          keyExtractor={(item, index) => {
+            return item.id;
+          }} // if we are not having key as a property then we use keyExtractor
+          alwaysBounceVertical={false}
+        />
+        {/* flatlist: is specifically build for scrollable list, internall it ONLY renders the items which are currentky visible */}
       </View>
     </View>
 
     // LETS UNDERSTAND A BIT ABOUT FLEXBOX
-    // <View 
+    // <View
     //   style={{
     //     paddingVertical: 50,
     //     paddingHorizontal: 20,
@@ -89,25 +94,10 @@ const styles = StyleSheet.create({
   appContainer: {
     flex: 1,
     paddingTop: 50,
-    paddingHorizontal: 16
-  },
-  inputContainer: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 24,
-    borderBottomWidth: 1,
-    borderBottomColor: "#cccccc"
-  },
-  textInput: {
-    borderWidth: 1,
-    borderColor: "#cccccc",
-    width: '70%',
-    marginRight: 8,
-    padding: 8
+    paddingHorizontal: 16,
   },
   goalsContainer: {
-    flex: 5
-  }
-})
+    flex: 5,
+    marginBottom: 40,
+  },
+});
