@@ -1,13 +1,6 @@
 import { useState } from "react"; // imports a special React feature called a Hook.
-import {
-  StyleSheet,
-  Text,
-  View,
-  Button,
-  TextInput,
-  ScrollView,
-  FlatList,
-} from "react-native";
+import { StyleSheet, View, Button, FlatList } from "react-native";
+import { StatusBar } from "expo-status-bar";
 
 import GoalItem from "./components/GoalItem";
 import GoalInput from "./components/GoalInput";
@@ -26,11 +19,16 @@ export default function App() {
     setModalIsVisible(true);
   }
 
+  function endAddGoalHandler() {
+    setModalIsVisible(false);
+  }
+
   function addGoalHandler(enteredGoalText) {
     setCourseGoals((currentCourseGoals) => [
       ...currentCourseGoals,
       { text: enteredGoalText, id: Math.random().toString() }, // we can add key over here as a property ... like key**, id, text and more.
     ]);
+    endAddGoalHandler();
   } // works on Add Goal button click ...
 
   function deleteGoalHandler(id) {
@@ -40,34 +38,41 @@ export default function App() {
   }
 
   return (
-    <View style={styles.appContainer}>
-      <Button
-        title="Add New Goal"
-        color="#5e0acc"
-        onPress={startAddGoalHandler}
-      />
-      <GoalInput onAddGoal={addGoalHandler} visible={modalIsVisible} />
-      <View style={styles.goalsContainer}>
-        <FlatList
-          data={courseGoals} // points to the data that need to be output in this list ...
-          renderItem={(itemData) => {
-            // itemData: is object, it contains values and metadata(.index, .item, ...)
-            return (
-              <GoalItem
-                text={itemData.item.text}
-                id={itemData.item.id}
-                onDeleteItem={deleteGoalHandler}
-              />
-            );
-          }} // tells flatlist how to render individual data items
-          keyExtractor={(item, index) => {
-            return item.id;
-          }} // if we are not having key as a property then we use keyExtractor
-          alwaysBounceVertical={false}
+    <>
+      <StatusBar style="light" />
+      <View style={styles.appContainer}>
+        <Button
+          title="Add New Goal"
+          color="#a065ec"
+          onPress={startAddGoalHandler}
         />
-        {/* flatlist: is specifically build for scrollable list, internall it ONLY renders the items which are currentky visible */}
+        <GoalInput
+          onAddGoal={addGoalHandler}
+          visible={modalIsVisible}
+          onCancel={endAddGoalHandler}
+        />
+        <View style={styles.goalsContainer}>
+          <FlatList
+            data={courseGoals} // points to the data that need to be output in this list ...
+            renderItem={(itemData) => {
+              // itemData: is object, it contains values and metadata(.index, .item, ...)
+              return (
+                <GoalItem
+                  text={itemData.item.text}
+                  id={itemData.item.id}
+                  onDeleteItem={deleteGoalHandler}
+                />
+              );
+            }} // tells flatlist how to render individual data items
+            keyExtractor={(item, index) => {
+              return item.id;
+            }} // if we are not having key as a property then we use keyExtractor
+            alwaysBounceVertical={false}
+          />
+          {/* flatlist: is specifically build for scrollable list, internall it ONLY renders the items which are currentky visible */}
+        </View>
       </View>
-    </View>
+    </>
 
     // LETS UNDERSTAND A BIT ABOUT FLEXBOX
     // <View
@@ -117,9 +122,11 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingTop: 50,
     paddingHorizontal: 16,
+    backgroundColor: "#1e085a",
   },
   goalsContainer: {
     flex: 5,
+    marginTop: 10,
     marginBottom: 40,
   },
 });
