@@ -11,7 +11,7 @@ import GoalInput from "./components/GoalInput";
 // useEffect() -> runs code automatically -> IF SOMETHING HAPPENS AUTOAMTICALLY -> API call, timer, fetch data
 // useRef() -> directly access input/button
 
-export default function App() {
+export default function GoalApp() {
   const [modalIsVisible, setModalIsVisible] = useState(false);
   const [courseGoals, setCourseGoals] = useState([]);
 
