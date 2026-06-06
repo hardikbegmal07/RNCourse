@@ -23,7 +23,7 @@ export default StartGameScreen;
 const styles = StyleSheet.create({
   inputContainer: {
     padding: 16,
-    backgroundColor: "#72063c",
+    backgroundColor: "#4e0329",
     marginTop: 100,
     marginHorizontal: 24,
     borderRadius: 8,
