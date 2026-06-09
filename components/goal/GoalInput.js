@@ -26,7 +26,7 @@ function GoalInput(props) {
     <Modal visible={props.visible} animationType="slide">
       <View style={styles.inputContainer}>
         <Image
-          source={require("../assets/images/goal.png")}
+          source={require("../../assets/images/goal.png")}
           style={styles.image}
         />
         <TextInput

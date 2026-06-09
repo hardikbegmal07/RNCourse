@@ -2,8 +2,8 @@ import { useState } from "react"; // imports a special React feature called a Ho
 import { StyleSheet, View, Button, FlatList } from "react-native";
 import { StatusBar } from "expo-status-bar";
 
-import GoalItem from "./components/GoalItem";
-import GoalInput from "./components/GoalInput";
+import GoalItem from "./components/goal/GoalItem";
+import GoalInput from "./components/goal/GoalInput";
 
 // useState help our app to store data, update data and automatically update the UI when data changes
 
