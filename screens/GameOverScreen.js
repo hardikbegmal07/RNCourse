@@ -1,4 +1,4 @@
-import { View, Image, Text, StyleSheet } from "react-native";
+import { View, Image, Text, StyleSheet, Dimensions } from "react-native";
 
 import Title from "../components/ui/Title";
 import Colors from "../constants/colors";
@@ -26,6 +26,8 @@ function GameOverScreen({ roundsNumber, userNumber, onStartNewGame }) {
 
 export default GameOverScreen;
 
+const deviceWidth = Dimensions.get("window").width;
+
 const styles = StyleSheet.create({
   rootContanier: {
     flex: 1,
@@ -34,9 +36,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   imageContainer: {
-    width: 200,
-    height: 200,
-    borderRadius: 100,
+    width: deviceWidth < 320 ? 120 : 200,
+    height: deviceWidth < 320 ? 120 : 200,
+    borderRadius: deviceWidth < 320 ? 60 : 100,
     borderWidth: 3,
     borderColor: Colors.primary800,
     overflow: "hidden",
