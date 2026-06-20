@@ -1,0 +1,6 @@
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.experimental.preferTreeSitter.typescript": true,
+  "js/ts.validate.enabled": true,
+  "js/ts.suggest.includeAutomaticOptionalChainCompletions": true
+}

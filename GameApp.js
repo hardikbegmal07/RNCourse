@@ -5,10 +5,10 @@ import { useFonts } from "expo-font";
 import AppLoading from "expo-app-loading";
 import { StatusBar } from "expo-status-bar";
 
-import StartGameScreen from "./screens/StartGameScreen";
-import GameScreen from "./screens/GameScreen";
+import StartGameScreen from "./screens/game/StartGameScreen";
+import GameScreen from "./screens/game/GameScreen";
 import Colors from "./constants/colors";
-import GameOverScreen from "./screens/GameOverScreen";
+import GameOverScreen from "./screens/game/GameOverScreen";
 
 export default function GameApp() {
   const [userNumber, setUserNumber] = useState();

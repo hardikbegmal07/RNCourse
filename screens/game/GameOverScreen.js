@@ -7,9 +7,9 @@ import {
   useWindowDimensions,
 } from "react-native";
 
-import Title from "../components/ui/Title";
-import Colors from "../constants/colors";
-import PrimaryButton from "../components/ui/PrimaryButton";
+import Title from "../../components/ui/Title";
+import Colors from "../../constants/colors";
+import PrimaryButton from "../../components/ui/PrimaryButton";
 
 function GameOverScreen({ roundsNumber, userNumber, onStartNewGame }) {
   const { width, height } = useWindowDimensions();
@@ -37,7 +37,7 @@ function GameOverScreen({ roundsNumber, userNumber, onStartNewGame }) {
         <View style={[styles.imageContainer, imageStyle]}>
           <Image
             style={styles.image}
-            source={require("../assets/images/success.png")}
+            source={require("../../assets/images/success.png")}
           />
         </View>
         <Text style={styles.summaryText}>
