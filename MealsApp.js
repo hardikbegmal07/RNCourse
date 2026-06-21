@@ -4,6 +4,7 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import CategoriesScreen from "./screens/meals/CategoriesScreen";
+import MealsOverviewScreen from "./screens/meals/MealsOverviewScreen";
 
 /*
     Here we are building application that can teach us more about NAVIGATION
@@ -26,15 +27,17 @@ const Stack = createNativeStackNavigator();
 export default function MealsApp() {
   return (
     <>
-      <StatusBar />
+      <StatusBar style="dark" />
       <NavigationContainer>
         <Stack.Navigator>
           <Stack.Screen name="MealsCategories" component={CategoriesScreen} />
+          <Stack.Screen name="MealsOverview" component={MealsOverviewScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     </>
   );
 }
+// the top-most screen (i.e. the first child inside of <Stack.Navigator>) is used as the initial screen, in our case the CategoriesScreen
 
 const styles = StyleSheet.create({
   container: {},
