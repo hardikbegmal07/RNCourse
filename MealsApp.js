@@ -9,6 +9,7 @@ import CategoriesScreen from "./screens/meals/CategoriesScreen";
 import MealsOverviewScreen from "./screens/meals/MealsOverviewScreen";
 import MealDetailScreen from "./screens/meals/MealDetailScreen";
 import FavoritesScreen from "./screens/meals/FavoritesScreen";
+import FavoritesContextProvider from "./store/context/favorites-context";
 
 /*
     Here we are building application that can teach us more about NAVIGATION
@@ -69,40 +70,42 @@ export default function MealsApp() {
   return (
     <>
       <StatusBar style="light" />
-      <NavigationContainer>
-        <Stack.Navigator
-          screenOptions={{
-            headerTitleAlign: "center",
-            headerStyle: { backgroundColor: "#351401" },
-            headerTintColor: "white",
-            contentStyle: { backgroundColor: "#3f2f25" },
-          }}
-        >
-          <Stack.Screen
-            name="Drawer"
-            component={DrawerNavigator}
-            options={{
-              // title: "All Categories",
-              headerShown: false,
+      <FavoritesContextProvider>
+        <NavigationContainer>
+          <Stack.Navigator
+            screenOptions={{
+              headerTitleAlign: "center",
+              headerStyle: { backgroundColor: "#351401" },
+              headerTintColor: "white",
+              contentStyle: { backgroundColor: "#3f2f25" },
             }}
-          />
-          <Stack.Screen
-            name="MealsOverview"
-            component={MealsOverviewScreen}
-            options={{
-              title: "About the Meal",
-            }}
-            // options={({ route, navigation }) => {
-            //   const catId = route.params.categoryId;
+          >
+            <Stack.Screen
+              name="Drawer"
+              component={DrawerNavigator}
+              options={{
+                // title: "All Categories",
+                headerShown: false,
+              }}
+            />
+            <Stack.Screen
+              name="MealsOverview"
+              component={MealsOverviewScreen}
+              options={{
+                title: "About the Meal",
+              }}
+              // options={({ route, navigation }) => {
+              //   const catId = route.params.categoryId;
 
-            //   return {
-            //     title: catId,
-            //   };
-            // }}
-          />
-          <Stack.Screen name="MealDetail" component={MealDetailScreen} />
-        </Stack.Navigator>
-      </NavigationContainer>
+              //   return {
+              //     title: catId,
+              //   };
+              // }}
+            />
+            <Stack.Screen name="MealDetail" component={MealDetailScreen} />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </FavoritesContextProvider>
     </>
   );
 }
