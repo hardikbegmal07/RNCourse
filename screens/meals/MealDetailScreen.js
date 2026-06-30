@@ -1,28 +1,36 @@
 import { useContext, useLayoutEffect } from "react";
 import { Image, Text, View, StyleSheet, ScrollView } from "react-native";
+import { useDispatch, useSelector } from "react-redux";
 
 import { MEALS } from "../../data/dummy-data";
 import MealDetails from "../../components/meals/MealDetails";
 import Subtitle from "../../components/meals/mealDetail/Subtitle";
 import List from "../../components/meals/mealDetail/List";
 import IconButton from "../../components/meals/IconButton";
-import { FavoritesContext } from "../../store/context/favorites-context";
+import { addFavorite, removeFavorite } from "../../store/redux/favorites";
+// import { FavoritesContext } from "../../store/context/favorites-context";
 
 function MealDetailScreen({ route, navigation }) {
-  const favoriteMealCtx = useContext(FavoritesContext);
+  // const favoriteMealCtx = useContext(FavoritesContext);
+  const favoriteMealIds = useSelector((state) => state.favoriteMeals.ids);
+  // this useSelector hook is used to get data out of our redux hook
+  const dispatch = useDispatch(); // we will be dispatching the state redux, is used to dispatch an action
 
   const mealId = route.params.mealId;
 
   const selectedMeal = MEALS.find((meal) => meal.id === mealId);
 
-  const mealIsFavorite = favoriteMealCtx.ids.includes(mealId);
+  // const mealIsFavorite = favoriteMealCtx.ids.includes(mealId);
+  const mealIsFavorite = favoriteMealIds.includes(mealId);
 
   function changeFavoriteStatusHandler() {
     // we will be changing the favorite status of the meal from here ...
     if (mealIsFavorite) {
-      favoriteMealCtx.removeFavorite(mealId);
+      // favoriteMealCtx.removeFavorite(mealId);
+      dispatch(removeFavorite({ id: mealId }));
     } else {
-      favoriteMealCtx.addFavorite(mealId);
+      // favoriteMealCtx.addFavorite(mealId);
+      dispatch(addFavorite({ id: mealId }));
     }
   }
 
