@@ -1,4 +1,4 @@
-import { useContext, useLayoutEffect } from "react";
+import { useContext, useLayoutEffect, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import IconButton from "../../components/expensesOutput/ui/IconButton";
@@ -6,9 +6,13 @@ import { GlobalStyles } from "../../constants/styles";
 import Button from "../../components/ui/Button";
 import { ExpensesContext } from "../../store/context/expenses-context";
 import ExpenseForm from "../../components/manageExpense/ExpenseForm";
-import { storeExpense } from "../../util/http";
+import { storeExpense, updateExpense, deleteExpense } from "../../util/http";
+import LoadingOverlay from "../../components/ui/LoadingOverlay";
+import ErrorOverlay from "../../components/ui/ErrorOverlay";
 
 function ManageExpense({ route, navigation }) {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState();
   const expensesCtx = useContext(ExpensesContext);
 
   const editedExpenseId = route.params?.expenseId;
@@ -24,9 +28,17 @@ function ManageExpense({ route, navigation }) {
     });
   }, [navigation, isEditing]);
 
-  function deleteExpenseHandler() {
-    expensesCtx.deleteExpense(editedExpenseId);
-    navigation.goBack();
+  async function deleteExpenseHandler() {
+    setIsSubmitting(true);
+    try {
+      await deleteExpense(editedExpenseId); // remotely
+      expensesCtx.deleteExpense(editedExpenseId); // deleting locally
+      // we acn delete in any order
+      navigation.goBack();
+    } catch (error) {
+      setError("Could not delete expense - please try again later");
+      setIsSubmitting(false);
+    }
   }
 
   function cancelHandler() {
@@ -34,13 +46,33 @@ function ManageExpense({ route, navigation }) {
   }
 
   async function confirmHandler(expenseData) {
-    if (isEditing) {
-      expensesCtx.updateExpense(editedExpenseId, expenseData);
-    } else {
-      const id = await storeExpense(expenseData);
-      expensesCtx.addExpense({ ...expenseData, id: id });
+    setIsSubmitting(true);
+    try {
+      if (isEditing) {
+        expensesCtx.updateExpense(editedExpenseId, expenseData);
+        // we are updating it locally first and
+        // then we will be updating it remotely, on server using updateExpense()
+        await updateExpense(editedExpenseId, expenseData);
+        // setIsSubmitting(false); we donot need to stop this as it is already getting closed,
+        // when we are going back to the previous screen
+      } else {
+        const id = await storeExpense(expenseData);
+        // setIsSubmitting(false);
+        expensesCtx.addExpense({ ...expenseData, id: id });
+      }
+      navigation.goBack();
+    } catch (error) {
+      setError("Could not save data please try again later");
+      setIsSubmitting(false);
     }
-    navigation.goBack();
+  }
+
+  if (error && !isSubmitting) {
+    return <ErrorOverlay message={error} />;
+  }
+
+  if (isSubmitting) {
+    return <LoadingOverlay />;
   }
 
   return (
