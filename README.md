@@ -74,8 +74,4 @@ This project serves as a foundation for more advanced React Native applications 
 
 Through this project, I gained practical experience with React Native fundamentals and developed a stronger understanding of mobile application development using React Native and Expo. The knowledge gained from this project provides a solid foundation for building more complex and scalable cross-platform applications in the future.
 
-<img src="https://github.com/user-attachments/assets/0b8749a4-be44-4680-8d9d-eba9f208dd2e" width="300" height="auto">
-
-<img src="https://github.com/user-attachments/assets/41418bc3-e1f6-4439-9a4a-955a6f796a0f" width="300" height="auto">
-
-<img src="https://github.com/user-attachments/assets/aa920c68-3452-4ea0-84db-51f61171d0f8" width="300" height="auto">
+### building more features, using various applications
