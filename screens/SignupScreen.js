@@ -4,6 +4,7 @@ import AuthContent from "../components/auth/AuthContent";
 import LoadingOverlay from "../components/ui/login/LoadingOverlay";
 
 import { createUser } from "../util/auth";
+import { Alert } from "react-native";
 
 function SignupScreen() {
   const [isAuthenticating, setIsAuthenticating] = useState(false);
@@ -14,13 +15,15 @@ function SignupScreen() {
     // setIsAuthenticating(false);
 
     try {
-      const result = await createUser(email, password);
-      console.log("Created user:", result);
+      // const result = await createUser(email, password);
+      await createUser(email, password);
     } catch (error) {
-      console.log("Firebase error:", error.response?.data);
-    } finally {
-      setIsAuthenticating(false);
+      Alert.alert(
+        "Authentication failed!",
+        "Could not create user, please check your input and try again later!",
+      );
     }
+    setIsAuthenticating(false);
   }
 
   if (isAuthenticating) {
