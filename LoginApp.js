@@ -5,9 +5,9 @@ import { StatusBar } from "expo-status-bar";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { View, ActivityIndicator } from "react-native";
 
-import LoginScreen from "./screens/LoginScreen";
-import SignupScreen from "./screens/SignupScreen";
-import WelcomeScreen from "./screens/WelcomeScreen";
+import LoginScreen from "./screens/login/LoginScreen";
+import SignupScreen from "./screens/login/SignupScreen";
+import WelcomeScreen from "./screens/login/WelcomeScreen";
 import { Colors } from "./constants/login/styles";
 import AuthContextProvider, { AuthContext } from "./store/context/auth-context";
 import IconButton from "./components/ui/login/IconButton";

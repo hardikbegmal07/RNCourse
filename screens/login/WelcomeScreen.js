@@ -2,7 +2,7 @@ import axios from "axios";
 import { useContext, useEffect, useState } from "react";
 
 import { StyleSheet, Text, View } from "react-native";
-import { AuthContext } from "../store/context/auth-context";
+import { AuthContext } from "../../store/context/auth-context";
 
 function WelcomeScreen() {
   const [fetchedMessage, setFetchedMessage] = useState("");

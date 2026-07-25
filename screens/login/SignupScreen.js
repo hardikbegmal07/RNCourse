@@ -1,11 +1,11 @@
 import { useContext, useState } from "react";
-import AuthContent from "../components/auth/AuthContent";
+import AuthContent from "../../components/auth/AuthContent";
 
-import LoadingOverlay from "../components/ui/login/LoadingOverlay";
+import LoadingOverlay from "../../components/ui/login/LoadingOverlay";
 
-import { createUser } from "../util/auth";
+import { createUser } from "../../util/auth";
 import { Alert } from "react-native";
-import { AuthContext } from "../store/context/auth-context";
+import { AuthContext } from "../../store/context/auth-context";
 
 function SignupScreen() {
   const [isAuthenticating, setIsAuthenticating] = useState(false);
