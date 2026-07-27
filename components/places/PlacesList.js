@@ -6,7 +6,7 @@ function PlacesList({ places }) {
     return (
       <View style={styles.fallbackContainer}>
         <Text style={styles.fallbackText}>
-          No places added yer - start adding some!
+          No places added yet - start adding some!
         </Text>
       </View>
     );

@@ -1,4 +1,4 @@
-import PlacesList from "../../components/places/PlacesList,js";
+import PlacesList from "../../components/places/PlacesList";
 
 function AllPlaces() {
   return <PlacesList />;
