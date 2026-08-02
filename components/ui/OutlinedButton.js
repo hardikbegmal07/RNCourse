@@ -29,6 +29,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     borderColor: Colors.primary500,
+    flexDirection: "row",
   },
   pressed: {
     opacity: 0.7,
