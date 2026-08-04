@@ -6,6 +6,7 @@ import AllPlaces from "./screens/places/AllPlaces";
 import AddPlace from "./screens/places/AddPlace";
 import IconButton from "./components/ui/IconButton";
 import { Colors } from "./constants/favouritePlaces/colors";
+import Map from "./screens/places/Map";
 
 const Stack = createNativeStackNavigator();
 
@@ -41,6 +42,7 @@ export default function FavoritePlacesApp() {
             component={AddPlace}
             options={{ title: "Add a new Place" }}
           />
+          <Stack.Screen name="Map" component={Map} />
         </Stack.Navigator>
       </NavigationContainer>
     </>
