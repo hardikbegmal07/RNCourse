@@ -1,10 +1,12 @@
 import { useCallback, useLayoutEffect, useState } from "react";
 import { Alert, StyleSheet } from "react-native";
 import MapView, { Marker } from "react-native-maps";
+import { useRoute } from "@react-navigation/native";
 import IconButton from "../../components/ui/IconButton";
 
 function Map({ navigation }) {
   const [selectedLocation, setSelectedLocation] = useState();
+  const route = useRoute();
 
   const region = {
     latitude: 37.78,
@@ -29,10 +31,18 @@ function Map({ navigation }) {
       return;
     }
 
-    navigation.navigate("AddPlace", {
-      pickedLat: selectedLocation.lat,
-      pickedLng: selectedLocation.lng,
-    });
+    route.params.onPickLocation(selectedLocation);
+
+    navigation.goBack();
+
+    // navigation.navigate(
+    //   "AddPlace",
+    //   {
+    //     pickedLat: selectedLocation.lat,
+    //     pickedLng: selectedLocation.lng,
+    //   },
+    //   true,
+    // );
   }, [navigation, selectedLocation]);
 
   useLayoutEffect(() => {

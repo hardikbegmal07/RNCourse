@@ -15,7 +15,11 @@ import { Colors } from "../../constants/favouritePlaces/colors";
 import { useEffect, useState } from "react";
 import { getMapPreview } from "../../util/location";
 
-function LocationPicker() {
+// How can we pass data from ImagePicker or LocationPicker to the placeform,
+// earlier we were transferring data ImagePicker or MapPicker to Map and
+// now from Map to LocationPicker and then to PlaceForm which need to be used in AddPlace screen ... to transfer to other screens
+
+function LocationPicker({ onPickLocation }) {
   const [pickedLocation, setPickedLocation] = useState();
   const isFocused = useIsFocused(); // return boolean
 
@@ -34,7 +38,11 @@ function LocationPicker() {
 
       setPickedLocation(mapPickedLocation);
     }
-  }, [route, isFocused]);
+  }, [isFocused, route.params]);
+
+  useEffect(() => {
+    onPickLocation(pickedLocation);
+  }, [pickedLocation, onPickLocation]);
 
   async function verifyPermissions() {
     if (
@@ -77,7 +85,11 @@ function LocationPicker() {
 
   // opening the map and allowing user to pick a location over there
   function pickOnMapHandler() {
-    navigation.navigate("Map");
+    navigation.navigate("Map", {
+      onPickLocation: (location) => {
+        setPickedLocation(location);
+      },
+    });
   }
 
   let locationPreview = <Text>No location picked yet.</Text>;
