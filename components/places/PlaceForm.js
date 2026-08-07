@@ -10,10 +10,6 @@ function PlaceForm() {
   const [selectedImage, setSelectedImage] = useState();
   const [pickedLocation, setPickedLocation] = useState();
 
-  useEffect(() => {
-    console.log("PlaceForm mounted");
-  }, []);
-
   function changeTitleHandler(enteredText) {
     setEnteredTitle(enteredText);
   }
