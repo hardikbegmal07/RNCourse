@@ -1,9 +1,11 @@
 import PlaceForm from "../../components/places/PlaceForm";
+import { insertPlace } from "../../util/database";
 
 function AddPlace({ navigation }) {
-  function createPlaceHandler(place) {
-    navigation.goBack();
+  async function createPlaceHandler(place) {
+    await insertPlace(place);
 
+    navigation.goBack();
     navigation.popTo("AllPlaces", {
       place: place,
     });
