@@ -6,9 +6,6 @@ function AddPlace({ navigation }) {
     await insertPlace(place);
 
     navigation.goBack();
-    navigation.popTo("AllPlaces", {
-      place: place,
-    });
   }
 
   return <PlaceForm onCreatePlace={createPlaceHandler} />;
